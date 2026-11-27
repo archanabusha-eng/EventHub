@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - My Registrations</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <a class="logo" href="index.html">
+            Event<span>Hub</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="events.html">Events</a>
+            <a href="events.html#register">Register</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="registrations.html">My Registrations</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <p class="eyebrow">YOUR EVENT ACTIVITY</p>
+            <h1>My Registrations</h1>
+            <p>View and manage your event registrations.</p>
+        </section>
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">REGISTRATION RECORDS</p>
+                    <h2>Registration List</h2>
+                </div>
+
+                <a href="events.html#register" class="btn">
+                    Register for an Event
+                </a>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Participant Name</th>
+                            <th>Email</th>
+                            <th>Selected Event</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="registrationTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyRegistrations" class="empty-state hidden">
+                No registrations found.
+                Please register for an event.
+            </p>
+
+            <p id="tableMessage"></p>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AT A GLANCE</p>
+                    <h2>Event Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <strong id="statEvents">0</strong>
+                    <span>Total Available Events</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <strong id="statRegistrations">0</strong>
+                    <span>Total Registrations</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <strong id="statTechnical">0</strong>
+                    <span>Technical Events</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <strong id="statCultural">0</strong>
+                    <span>Cultural Events</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <strong id="statCancelled">0</strong>
+                    <span>Cancelled Registrations</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <h2>EventHub</h2>
+
+        <p>Bringing campus experiences together.</p>
+
+        <p>© 2026 EventHub. All rights reserved.</p>
+
+    </footer>
+
+    
+    <script src="js/events.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/registration.js"></script>
+
+</body>
+</html>

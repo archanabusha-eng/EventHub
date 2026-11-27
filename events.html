@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Events</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    
+    <header class="site-header">
+        <a class="logo" href="index.html">Event<span>Hub</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="events.html">Events</a>
+            <a href="#register">Register</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="registrations.html">My Registrations</a>
+        </nav>
+    </header>
+
+    <main>
+
+
+        <section class="page-banner">
+            <p class="eyebrow">FIND YOUR NEXT EXPERIENCE</p>
+            <h1>Explore Events</h1>
+            <p>Search, discover and register for campus activities.</p>
+        </section>
+        <section class="section">
+
+            <div class="filters">
+
+                <div class="field">
+                    <label for="searchInput">Search Event</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Enter event name"
+                        onkeyup="filterEvents()">
+                </div>
+
+                <div class="field">
+                    <label for="categoryFilter">Select Category</label>
+
+                    <select id="categoryFilter" onchange="filterEvents()">
+                        <option value="All">All Categories</option>
+                        <option>Technical Workshop</option>
+                        <option>Seminar</option>
+                        <option>Coding Competition</option>
+                        <option>Cultural Event</option>
+                        <option>Career Development</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="resultMessage"></p>
+
+            
+            <div id="eventList" class="event-grid">
+                
+            </div>
+
+        </section>
+
+        
+        <section id="eventDetails" class="section detail-panel hidden">
+
+            <div class="section-heading">
+                <h2 id="detailTitle">Event Details</h2>
+                <button class="btn btn-light" onclick="closeDetails()">
+                    Close
+                </button>
+            </div>
+
+            <p id="detailCategory"></p>
+            <p id="detailDescription"></p>
+
+            <div class="detail-meta">
+                <span id="detailDate"></span>
+                <span id="detailVenue"></span>
+                <span id="detailFee"></span>
+            </div>
+
+            <button
+                id="detailRegisterButton"
+                class="btn">
+                Register for this Event
+            </button>
+
+        </section>
+
+        <section id="register" class="section form-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SAVE YOUR SPOT</p>
+                    <h2>Event Registration</h2>
+                    <p>Fill in your details to register.</p>
+                </div>
+            </div>
+
+            <form id="registrationForm"
+                  novalidate
+                  onsubmit="submitRegistration(event)">
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Enter your name">
+                        <small class="error" id="nameError"></small>
+                    </div>
+
+                    
+                    <div class="field">
+                        <label for="email">Email Address *</label>
+                        <input type="email"
+                               id="email"
+                               placeholder="Enter your email">
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel"
+                               id="mobile"
+                               maxlength="10"
+                               placeholder="10-digit number">
+                        <small class="error" id="mobileError"></small>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Gender *</legend>
+
+                        <div class="radio-line">
+                            <label>
+                                <input type="radio" name="gender" value="Female">
+                                Female
+                            </label>
+
+                            <label>
+                                <input type="radio" name="gender" value="Male">
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio" name="gender" value="Other">
+                                Other
+                            </label>
+                        </div>
+
+                        <small class="error" id="genderError"></small>
+                    </fieldset>
+                    <div class="field">
+                        <label for="department">Department *</label>
+
+                        <select id="department">
+                            <option value="">Select Department</option>
+                            <option>Computer Science</option>
+                            <option>Information Technology</option>
+                            <option>Electronics</option>
+                            <option>Electrical</option>
+                            <option>Mechanical</option>
+                            <option>Commerce</option>
+                            <option>Other</option>
+                        </select>
+
+                        <small class="error" id="departmentError"></small>
+                    </div>
+
+                    
+                    <div class="field">
+                        <label for="year">Year of Study *</label>
+
+                        <select id="year">
+                            <option value="">Select Year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>Faculty</option>
+                        </select>
+
+                        <small class="error" id="yearError"></small>
+                    </div>
+
+                    
+                    <div class="field full-width">
+                        <label for="selectedEvent">Selected Event *</label>
+
+                        <select id="selectedEvent">
+                            <option value="">Select an Event</option>
+                        </select>
+
+                        <small class="error" id="eventError"></small>
+                    </div>
+
+                    
+                    <fieldset class="field full-width">
+                        <legend>Areas of Interest *</legend>
+
+                        <div class="check-line">
+                            <label>
+                                <input type="checkbox" name="interest" value="Technology">
+                                Technology
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="interest" value="Coding">
+                                Coding
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="interest" value="Arts">
+                                Arts
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="interest" value="Leadership">
+                                Leadership
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="interest" value="Career">
+                                Career
+                            </label>
+                        </div>
+
+                        <small class="error" id="interestError"></small>
+                    </fieldset>
+
+                    
+                    <div class="field full-width">
+                        <label for="comments">Additional Comments</label>
+
+                        <textarea id="comments"
+                                  rows="4"
+                                  placeholder="Enter your comments"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Submit Registration
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+            <div id="successCard" class="success-card hidden"></div>
+
+        </section>
+
+    </main>
+
+    
+    <footer class="footer">
+        <h2>EventHub</h2>
+        <p>Bringing campus experiences together.</p>
+        <p>© 2026 EventHub. All rights reserved.</p>
+    </footer>
+
+
+    <script src="js/events.js"></script>
+    <script src="js/registration.js"></script>
+
+</body>
+</html>
